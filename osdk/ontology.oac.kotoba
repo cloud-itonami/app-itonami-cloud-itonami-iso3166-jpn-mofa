@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-mofa
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.jpnmofaodatendercompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-mofa")
+  (:iri-base "https://itonami.cloud/ns/jpn-mofa-oda-tender-compliance#")
+
+  (class :jpn-mofa-oda-tender-compliance/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:jpn-mofa-oda-tender-compliance/DomainGovernedArtifact])
+    (:primary-key :jpn-mofa-oda-tender-compliance/entityId)
+    (:required [:jpn-mofa-oda-tender-compliance/entityId :jpn-mofa-oda-tender-compliance/legalName :jpn-mofa-oda-tender-compliance/countryCode :jpn-mofa-oda-tender-compliance/registrationDate :jpn-mofa-oda-tender-compliance/priorFilingCount :jpn-mofa-oda-tender-compliance/isActive])
+    (:invariant "Every eligibility screening must reference exactly one active MofaPolicyFramework version; screening against a deprecated framework is prohi")
+    (:meaning "governance-rule"))
+
+  (class :jpn-mofa-oda-tender-compliance/OdaTenderRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:jpn-mofa-oda-tender-compliance/DomainGovernedArtifact])
+    (:primary-key :jpn-mofa-oda-tender-compliance/tenderId)
+    (:required [:jpn-mofa-oda-tender-compliance/tenderId :jpn-mofa-oda-tender-compliance/tenderTitle :jpn-mofa-oda-tender-compliance/fundingAgency :jpn-mofa-oda-tender-compliance/eligibilityDeadline :jpn-mofa-oda-tender-compliance/estimatedValueYen :jpn-mofa-oda-tender-compliance/isEligible :jpn-mofa-oda-tender-compliance/entityId])
+    (:invariant "Only an authorized ComplianceGovernor may finalize a screening result; unauthorized finalization attempts must be rejected and logged.")
+    (:meaning "governance-authority"))
+
+  (class :jpn-mofa-oda-tender-compliance/ComplianceGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:jpn-mofa-oda-tender-compliance/DomainGovernedArtifact])
+    (:primary-key :jpn-mofa-oda-tender-compliance/governorId)
+    (:required [:jpn-mofa-oda-tender-compliance/governorId :jpn-mofa-oda-tender-compliance/governorName :jpn-mofa-oda-tender-compliance/certificationLevel :jpn-mofa-oda-tender-compliance/activeTenderCount :jpn-mofa-oda-tender-compliance/lastReviewDate :jpn-mofa-oda-tender-compliance/isAuthorized])
+    (:invariant "Once an AuditLedgerEntry is recorded with isImmutable=true, no subsequent action may modify or delete the entry.")
+    (:meaning "audit-integrity"))
+
+  (class :jpn-mofa-oda-tender-compliance/EligibilityScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:jpn-mofa-oda-tender-compliance/DomainGovernedArtifact])
+    (:primary-key :jpn-mofa-oda-tender-compliance/screeningId)
+    (:required [:jpn-mofa-oda-tender-compliance/screeningId :jpn-mofa-oda-tender-compliance/screeningDate :jpn-mofa-oda-tender-compliance/screeningResult :jpn-mofa-oda-tender-compliance/riskScore :jpn-mofa-oda-tender-compliance/documentCount :jpn-mofa-oda-tender-compliance/isFinalized :jpn-mofa-oda-tender-compliance/governorId])
+    (:invariant "An OperatorEntity with isActive=false cannot participate in new eligibility screenings; existing screenings remain valid until finalized.")
+    (:meaning "entity-lifecycle"))
+
+  (class :jpn-mofa-oda-tender-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:jpn-mofa-oda-tender-compliance/DomainGovernedArtifact])
+    (:primary-key :jpn-mofa-oda-tender-compliance/ledgerEntryId)
+    (:required [:jpn-mofa-oda-tender-compliance/ledgerEntryId :jpn-mofa-oda-tender-compliance/actionType :jpn-mofa-oda-tender-compliance/recordedAt :jpn-mofa-oda-tender-compliance/actorId :jpn-mofa-oda-tender-compliance/referenceId :jpn-mofa-oda-tender-compliance/isImmutable :jpn-mofa-oda-tender-compliance/screeningId :jpn-mofa-oda-tender-compliance/entityId])
+    (:invariant "At most one MofaPolicyFramework may have isCurrent=true at any given time; setting a new framework current must atomically deactivate the pr")
+    (:meaning "policy-versioning"))
+
+  (class :jpn-mofa-oda-tender-compliance/MofaPolicyFramework
+    (:extends [:kotoba/Resource])
+    (:implements [:jpn-mofa-oda-tender-compliance/DomainGovernedArtifact])
+    (:primary-key :jpn-mofa-oda-tender-compliance/frameworkId)
+    (:required [:jpn-mofa-oda-tender-compliance/frameworkId :jpn-mofa-oda-tender-compliance/frameworkVersion :jpn-mofa-oda-tender-compliance/effectiveDate :jpn-mofa-oda-tender-compliance/ruleCount :jpn-mofa-oda-tender-compliance/isCurrent :jpn-mofa-oda-tender-compliance/lastAmendmentDate :jpn-mofa-oda-tender-compliance/tenderId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A versioned MOFA ODA policy framework document governing eligibility rules and tender-compliance standards."))
+
+  (relation :jpn-mofa-oda-tender-compliance/operatorTenderEligibility
+    (:from :jpn-mofa-oda-tender-compliance/OperatorEntity)
+    (:to :jpn-mofa-oda-tender-compliance/OdaTenderRecord)
+    (:foreign-key :jpn-mofa-oda-tender-compliance/entityId))
+
+  (relation :jpn-mofa-oda-tender-compliance/governorScreeningOversight
+    (:from :jpn-mofa-oda-tender-compliance/ComplianceGovernor)
+    (:to :jpn-mofa-oda-tender-compliance/EligibilityScreening)
+    (:foreign-key :jpn-mofa-oda-tender-compliance/governorId))
+
+  (relation :jpn-mofa-oda-tender-compliance/screeningAuditTrail
+    (:from :jpn-mofa-oda-tender-compliance/EligibilityScreening)
+    (:to :jpn-mofa-oda-tender-compliance/AuditLedgerEntry)
+    (:foreign-key :jpn-mofa-oda-tender-compliance/screeningId))
+
+  (relation :jpn-mofa-oda-tender-compliance/tenderPolicyGovernance
+    (:from :jpn-mofa-oda-tender-compliance/OdaTenderRecord)
+    (:to :jpn-mofa-oda-tender-compliance/MofaPolicyFramework)
+    (:foreign-key :jpn-mofa-oda-tender-compliance/tenderId))
+
+  (relation :jpn-mofa-oda-tender-compliance/operatorAuditTrail
+    (:from :jpn-mofa-oda-tender-compliance/OperatorEntity)
+    (:to :jpn-mofa-oda-tender-compliance/AuditLedgerEntry)
+    (:foreign-key :jpn-mofa-oda-tender-compliance/entityId))
+
+  (action :jpn-mofa-oda-tender-compliance/submit-eligibility-screening
+    (:target :jpn-mofa-oda-tender-compliance/EligibilityScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a new eligibility screening for an operator against a specific ODA tender under the current MOFA policy framework."))
+
+  (action :jpn-mofa-oda-tender-compliance/finalize-screening-result
+    (:target :jpn-mofa-oda-tender-compliance/EligibilityScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalize the eligibility screening outcome, locking the result and triggering audit-ledger recording."))
+
+  (action :jpn-mofa-oda-tender-compliance/register-operator-entity
+    (:target :jpn-mofa-oda-tender-compliance/OperatorEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new operator entity for ODA tender-compliance navigation under the MOFA framework."))
+
+  (action :jpn-mofa-oda-tender-compliance/authorize-compliance-governor
+    (:target :jpn-mofa-oda-tender-compliance/ComplianceGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Authorize a compliance governor to conduct eligibility screenings and issue governance determinations."))
+
+  (action :jpn-mofa-oda-tender-compliance/record-audit-ledger-entry
+    (:target :jpn-mofa-oda-tender-compliance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit-ledger entry capturing a compliance action or governance decision."))
+
+)
