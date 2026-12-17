@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-mofa" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.jpnmofaodatendercompliance" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.iso3166jpnmofa" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIso3166JpnMofa" as const;
-export const ONTOLOGY_DISPLAY_NAME = "MOFA ODA Tender-Eligibility Compliance Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for navigating Japan MOFA ODA/JICA tender-eligibility screening, compliance governance, and audit-ledger tracking for independent operators entering the international-development contract spa" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/jpn-mofa-oda-tender-compliance-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISO3166-JPN-MOFA Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISO3166-JPN-MOFA: cloud-itonami-iso3166-jpn-mofa" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.KuniChiikiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "iso3166JpnMofaToRepositoryAnchor",
+    "fromObject": "Iso3166JpnMofaSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "iso3166JpnMofaToCanonicalParent",
+    "fromObject": "Iso3166JpnMofaSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/iso3166-jpn-mofa-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "OperatorEntity": "entityId",
-  "OdaTenderRecord": "tenderId",
-  "ComplianceGovernor": "governorId",
-  "EligibilityScreening": "screeningId",
-  "AuditLedgerEntry": "ledgerEntryId",
-  "MofaPolicyFramework": "frameworkId"
+  "Iso3166JpnMofaSchemeEntry": "schemeEntryId",
+  "Iso3166JpnMofaConceptNode": "conceptNodeId",
+  "Iso3166JpnMofaCrosswalkEdge": "crosswalkEdgeId",
+  "Iso3166JpnMofaReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "submit-eligibility-screening": {
-    "objectType": "EligibilityScreening",
-    "primaryKey": "screeningId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Iso3166JpnMofaSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "finalize-screening-result": {
-    "objectType": "EligibilityScreening",
-    "primaryKey": "screeningId"
+  "register-concept-node": {
+    "objectType": "Iso3166JpnMofaConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "register-operator-entity": {
-    "objectType": "OperatorEntity",
-    "primaryKey": "entityId"
-  },
-  "authorize-compliance-governor": {
-    "objectType": "ComplianceGovernor",
-    "primaryKey": "governorId"
-  },
-  "record-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "ledgerEntryId"
+  "record-crosswalk-edge": {
+    "objectType": "Iso3166JpnMofaCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
