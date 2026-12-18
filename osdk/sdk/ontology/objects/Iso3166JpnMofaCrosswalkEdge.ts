@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceGovernor } from './ComplianceGovernor.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Iso3166JpnMofaConceptNode } from './Iso3166JpnMofaConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EligibilityScreening {
+export namespace Iso3166JpnMofaCrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'documentCount'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'isFinalized'
-    | 'riskScore'
-    | 'screeningDate'
-    | 'screeningId'
-    | 'screeningResult'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingComplianceGovernor: $SingleLinkAccessor<ComplianceGovernor>;
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166JpnMofaConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,9 +58,9 @@ export namespace EligibilityScreening {
     /**
      *   property status: active
      *
-     *   display name: 'DocumentCount'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly documentCount: $PropType['integer'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,39 +82,33 @@ export namespace EligibilityScreening {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFinalized'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFinalized: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningDate'
+     *   display name: 'TargetConceptCode'
      */
-    readonly screeningDate: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly screeningId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ScreeningResult'
-     */
-    readonly screeningResult: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace EligibilityScreening {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EligibilityScreening, EligibilityScreening.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166JpnMofaCrosswalkEdge, Iso3166JpnMofaCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EligibilityScreening.Props = keyof EligibilityScreening.Props,
-  > = $Osdk.Instance<EligibilityScreening, OPTIONS, K>;
+    K extends keyof Iso3166JpnMofaCrosswalkEdge.Props = keyof Iso3166JpnMofaCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166JpnMofaCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EligibilityScreening.Props = keyof EligibilityScreening.Props,
+    K extends keyof Iso3166JpnMofaCrosswalkEdge.Props = keyof Iso3166JpnMofaCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EligibilityScreening extends $ObjectTypeDefinition {
+export interface Iso3166JpnMofaCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EligibilityScreening';
-  primaryKeyApiName: 'screeningId';
+  apiName: 'Iso3166JpnMofaCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EligibilityScreening.ObjectSet;
-    props: EligibilityScreening.Props;
-    linksType: EligibilityScreening.Links;
-    strictProps: EligibilityScreening.StrictProps;
-    requiredProps: 'screeningId';
-    apiName: 'EligibilityScreening';
-    description: "A screening event evaluating an operator's eligibility for a specific ODA tender under MOFA rules.";
-    displayName: 'Eligibility Screening';
+    objectSet: Iso3166JpnMofaCrosswalkEdge.ObjectSet;
+    props: Iso3166JpnMofaCrosswalkEdge.Props;
+    linksType: Iso3166JpnMofaCrosswalkEdge.Links;
+    strictProps: Iso3166JpnMofaCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166JpnMofaCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-JPN-MOFA concepts to external registries.';
+    displayName: 'ISO3166-JPN-MOFA Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,30 @@ export interface EligibilityScreening extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingComplianceGovernor: $ObjectMetadata.Link<ComplianceGovernor, false>;
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166JpnMofaConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'screeningId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,9 +193,9 @@ export interface EligibilityScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DocumentCount'
+       *   display name: 'CrosswalkEdgeId'
        */
-      documentCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +217,33 @@ export interface EligibilityScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFinalized'
+       *   display name: 'OntologyVerificationState'
        */
-      isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningDate'
+       *   display name: 'TargetConceptCode'
        */
-      screeningDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningId'
+       *   display name: 'TargetSchemeCode'
        */
-      screeningId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ScreeningResult'
-       */
-      screeningResult: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface EligibilityScreening extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EligibilityScreening';
+    rid: 'ri.Iso3166JpnMofaCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'screeningId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EligibilityScreening = {
+export const Iso3166JpnMofaCrosswalkEdge = {
   type: 'object',
-  apiName: 'EligibilityScreening',
+  apiName: 'Iso3166JpnMofaCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'screeningId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EligibilityScreening',
+    rid: 'ri.Iso3166JpnMofaCrosswalkEdge',
   },
-} satisfies EligibilityScreening & { internalDoNotUseMetadata: { rid: string } } as EligibilityScreening;
+} satisfies Iso3166JpnMofaCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166JpnMofaCrosswalkEdge;

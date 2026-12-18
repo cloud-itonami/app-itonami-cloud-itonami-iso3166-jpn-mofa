@@ -1,22 +1,16 @@
-export {
-  authorizeComplianceGovernor,
-  finalizeScreeningResult,
-  recordAuditLedgerEntry,
-  registerOperatorEntity,
-  submitEligibilityScreening,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  ComplianceGovernor,
-  EligibilityScreening,
-  MofaPolicyFramework,
-  OdaTenderRecord,
-  OperatorEntity,
+  RepositoryAnchor,
+  Iso3166JpnMofaConceptNode,
+  Iso3166JpnMofaCrosswalkEdge,
+  Iso3166JpnMofaReceipt,
+  Iso3166JpnMofaSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

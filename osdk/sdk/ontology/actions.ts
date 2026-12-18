@@ -1,5 +1,3 @@
-export { authorizeComplianceGovernor } from './actions/authorizeComplianceGovernor.js';
-export { finalizeScreeningResult } from './actions/finalizeScreeningResult.js';
-export { recordAuditLedgerEntry } from './actions/recordAuditLedgerEntry.js';
-export { registerOperatorEntity } from './actions/registerOperatorEntity.js';
-export { submitEligibilityScreening } from './actions/submitEligibilityScreening.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

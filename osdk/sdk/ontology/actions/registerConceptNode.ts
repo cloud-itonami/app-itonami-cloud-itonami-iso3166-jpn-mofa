@@ -8,17 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace authorizeComplianceGovernor {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeTenderCount: {
-      displayName: 'ActiveTenderCount';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
-    certificationLevel: {
-      displayName: 'CertificationLevel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,29 +59,35 @@ export namespace authorizeComplianceGovernor {
       nullable: false;
       type: 'string';
     };
-    governorId: {
-      displayName: 'GovernorId';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    governorName: {
-      displayName: 'GovernorName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isAuthorized: {
-      displayName: 'IsAuthorized';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    lastReviewDate: {
-      displayName: 'LastReviewDate';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,16 @@ export namespace authorizeComplianceGovernor {
   };
 
   /**
-   * Authorize a compliance governor to conduct eligibility screenings and issue governance determinations.
+   * Deterministically register a ISO3166-JPN-MOFA concept node from the official codebook.
    */
   export interface Params {
-    readonly activeTenderCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly certificationLevel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +123,15 @@ export namespace authorizeComplianceGovernor {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorId: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly governorName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isAuthorized?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastReviewDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace authorizeComplianceGovernor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Authorize a compliance governor to conduct eligibility screenings and issue governance determinations.
+     * Deterministically register a ISO3166-JPN-MOFA concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: authorizeComplianceGovernor.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<authorizeComplianceGovernor.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Authorize a compliance governor to conduct eligibility screenings and issue governance determinations.
+ * Deterministically register a ISO3166-JPN-MOFA concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} activeTenderCount
- * @param {ActionParam.PrimitiveType<"string">} certificationLevel
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} governorId
- * @param {ActionParam.PrimitiveType<"string">} governorName
- * @param {ActionParam.PrimitiveType<"boolean">} [isAuthorized]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewDate]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface authorizeComplianceGovernor extends ActionDefinition<authorizeComplianceGovernor.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'authorizeComplianceGovernor';
-    description: 'Authorize a compliance governor to conduct eligibility screenings and issue governance determinations.';
-    displayName: 'Authorize Compliance Governor';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISO3166-JPN-MOFA concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ComplianceGovernor: {
+      Iso3166JpnMofaConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: authorizeComplianceGovernor.ParamsDefinition;
-    rid: 'ri.action.authorize-compliance-governor';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'authorize-compliance-governor';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: authorizeComplianceGovernor.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'authorizeComplianceGovernor';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'authorize-compliance-governor';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const authorizeComplianceGovernor: authorizeComplianceGovernor = {
-  apiName: 'authorizeComplianceGovernor',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'authorize-compliance-governor',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
